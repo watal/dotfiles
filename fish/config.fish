@@ -1,36 +1,40 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:/Users/watal/.docker/bin"
+# End of Docker Desktop section.
+
 source "$HOME/.config/fish/aliases.fish"
 
 # Android SDK
-set -x ANDROID_HOME $HOME/Library/Android/sdk
+set -gx ANDROID_HOME $HOME/Library/Android/sdk
 
-set -x PATH \
-    /usr/local/bin \
-    /usr/local/sbin \
-    /usr/local/opt/curl/bin \
-    /usr/local/opt/openssl/bin \
+# Homebrew (Apple Silicon)
+fish_add_path --move /opt/homebrew/bin /opt/homebrew/sbin
+
+# Other tools
+set -gx PATH \
     /Library/TeX/texbin \
     /Applications/Genymotion.app/Contents/MacOS/tools/ \
-    /Users/watal/development/flutter/bin \
-    /Users/watal/.cargo/bin \
-    $ANDROID_HOME/tools $ANDROID_HOME/platform-tools \
+    $HOME/development/flutter/bin \
+    $HOME/.cargo/bin \
+    $ANDROID_HOME/tools \
+    $ANDROID_HOME/platform-tools \
     $HOME/.krew/bin \
     $PATH
 
-set -x theme_display_user yes
-set -x LANG en_US
-set -x LC_ALL en_US.UTF-8
-set -x SHELL /usr/local/bin/fish
-set -x EDITOR vim
+set -gx theme_display_user yes
+set -gx LANG en_US
+set -gx LC_ALL en_US.UTF-8
+set -gx SHELL /opt/homebrew/bin/fish
+set -gx EDITOR vim
 
 # Virtualenv
-set -x WORKON_HOME $HOME/.virtualenvs
-set -x VIRTUALENVWRAPPER_PYTHON /usr/local/bin/python3
-set -x VIRTUALENVWRAPPER_VIRTUALENV /usr/local/bin/virtualenv
+set -gx WORKON_HOME $HOME/.virtualenvs
+set -gx VIRTUALENVWRAPPER_PYTHON /opt/homebrew/bin/python3
+set -gx VIRTUALENVWRAPPER_VIRTUALENV /opt/homebrew/bin/virtualenv
 
 # Golang
-set -x GOPATH $HOME/src
-set -x GOROOT (realpath /usr/local/Cellar/go/*/libexec)
-set -x PATH $GOPATH/bin $PATH
+set -gx GOPATH $HOME/src
+set -gx PATH $GOPATH/bin $PATH
 
 # tmux
 set -x TMUX_TMPDIR /tmp
@@ -66,3 +70,8 @@ set -g fish_pager_color_completion 'c6c8d1'
 set -g fish_pager_color_prefix 'c6c8d1' --bold
 set -g fish_pager_color_description '9ac684'
 set -g fish_pager_color_progress '9ac684' --bold
+set -x KUBEBUILDER_ASSETS /Users/watal/Library/ApplicationSupport/io.kubebuilder.envtest/k8s/1.32.0-darwin-amd64/
+set -gx PATH $PATH /usr/local/bin/etcd
+
+# Created by `pipx` on 2026-02-03 00:47:04
+set PATH $PATH /Users/watal/.local/bin
